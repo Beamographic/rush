@@ -101,7 +101,8 @@ namespace osu.Game.Rulesets.Rush
             if (variant == EDITOR_VARIANT)
                 return [];
 
-            return [
+            return
+            [
                 new KeyBinding(InputKey.J, RushAction.GroundPrimary),
                 new KeyBinding(InputKey.K, RushAction.GroundSecondary),
                 new KeyBinding(InputKey.L, RushAction.GroundTertiary),
@@ -146,12 +147,12 @@ namespace osu.Game.Rulesets.Rush
         {
             public RushIcon()
             {
-                AutoSizeAxes = Axes.Both;
-
+                Size = new Vector2(40);
                 InternalChildren = new Drawable[]
                 {
                     new SpriteIcon
                     {
+                        RelativeSizeAxes = Axes.Both,
                         Anchor = Anchor.Centre,
                         Origin = Anchor.Centre,
                         Icon = FontAwesome.Regular.Circle,
@@ -162,6 +163,7 @@ namespace osu.Game.Rulesets.Rush
                 {
                     AddInternal(new SpriteIcon
                     {
+                        RelativeSizeAxes = Axes.Both,
                         Anchor = Anchor.Centre,
                         Origin = Anchor.Centre,
                         Scale = new Vector2(0.6f),
@@ -170,23 +172,30 @@ namespace osu.Game.Rulesets.Rush
                 }
                 else
                 {
-                    AddRangeInternal(new[]
+                    AddInternal(new DrawSizePreservingFillContainer()
                     {
-                        new SpriteIcon
+                        TargetDrawSize = new Vector2(1),
+                        Strategy = DrawSizePreservationStrategy.Average,
+                        Children = new[]
                         {
-                            Anchor = Anchor.Centre,
-                            Origin = Anchor.Centre,
-                            Scale = new Vector2(0.4f),
-                            Icon = FontAwesome.Solid.Running,
-                            Margin = new MarginPadding { Bottom = 0.5f, Right = 0.5f },
-                        },
-                        new SpriteIcon
-                        {
-                            Anchor = Anchor.Centre,
-                            Origin = Anchor.Centre,
-                            Scale = new Vector2(0.4f),
-                            Icon = FontAwesome.Solid.Wrench,
-                            Margin = new MarginPadding { Top = 0.5f, Left = 0.5f },
+                            new SpriteIcon
+                            {
+                                RelativeSizeAxes = Axes.Both,
+                                Anchor = Anchor.Centre,
+                                Origin = Anchor.Centre,
+                                Scale = new Vector2(0.4f),
+                                Icon = FontAwesome.Solid.Running,
+                                Margin = new MarginPadding { Bottom = 0.5f, Right = 0.5f },
+                            },
+                            new SpriteIcon
+                            {
+                                RelativeSizeAxes = Axes.Both,
+                                Anchor = Anchor.Centre,
+                                Origin = Anchor.Centre,
+                                Scale = new Vector2(0.4f),
+                                Icon = FontAwesome.Solid.Wrench,
+                                Margin = new MarginPadding { Top = 0.5f, Left = 0.5f },
+                            }
                         }
                     });
                 }
